@@ -73,8 +73,9 @@ h6 {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 4fr;
-  grid-template-rows: 1fr 4fr;
+  grid-template-rows: 1fr 4fr 0.25fr;
   font-family: "Roboto";
+  background-color: var(--grey);
 }
 
 .nav {
@@ -86,7 +87,9 @@ h6 {
 }
 
 .title,
-.options, .avatar:last-child, .message {
+.options,
+.avatar:last-child,
+.message, .announcements-row > p:first-child {
   font-weight: 600;
 }
 
@@ -152,8 +155,10 @@ h6 {
   gap: 40px;
 }
 
-.avatar:last-child {
-    font-size: 20px;
+.avatar:last-child,
+.announcements > p,
+.trending > p {
+  font-size: 20px;
 }
 
 .search > input {
@@ -200,15 +205,73 @@ h6 {
 }
 
 .message {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .message > p:last-child {
-    font-size: 25px;
+  font-size: 25px;
 }
 
 .main {
   background-color: var(--grey);
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+}
+
+.project {
+}
+
+.hot {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.announcements,
+.trending {
+  display: grid;
+  grid-template-rows: 1fr 5fr;
+}
+
+.announcements > p,
+.trending > p {
+  align-self: end;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.announcements-box,
+.trending-box {
+  background-color: var(--white);
+  margin-right: 40px;
+  border-radius: 10px;
+  display: grid;
+}
+
+.announcements-box {
+  grid-template-rows: repeat(3, 1fr);
+
+}
+
+.trending-box {
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.announcements-row {
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.announcements-row:not(:last-child) {
+    border-bottom: solid 3px var(--grey);
+}
+
+.announcements-row > p:first-child {
+    padding-top: 15px;
+}
+
+.announcements-row > p:last-child {
+    font-size: 12px;
+    font-weight: 300;
 }
