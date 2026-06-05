@@ -40,3 +40,29 @@ h1, h2, h3, h4, h5, h6 {
 #root, #__next {
   isolation: isolate;
 }
+
+:root {
+    --blue: #1992D4;
+    --white: #FFFFFF;
+    --grey: #E2E8F0;
+}
+
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: 1fr 4fr;
+}
+
+.nav {
+    background-color: var(--blue);
+    grid-row: 1 / -1;
+}
+
+.header {
+    background-color: var(--white);
+}
+
+.main {
+    background-color: var(--grey);
+}
