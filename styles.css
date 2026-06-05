@@ -84,13 +84,19 @@ h6 {
   display: grid;
   grid-template-rows: 1fr 9fr;
   color: var(--white);
+  grid-gap: 35px;
 }
 
 .title,
 .options,
 .avatar:last-child,
-.message, .announcements-row > p:first-child {
+.message,
+.announcements-row > p:first-child {
   font-weight: 600;
+}
+
+.options > .options-row:nth-child(6) {
+  margin-bottom: 60px;
 }
 
 .title {
@@ -124,7 +130,8 @@ h6 {
 }
 
 .options-icon,
-.header-icon {
+.header-icon,
+.react-icon {
   height: 30px;
   width: auto;
 }
@@ -157,7 +164,9 @@ h6 {
 
 .avatar:last-child,
 .announcements > p,
-.trending > p {
+.trending > p,
+.project > p,
+.description > p:first-child {
   font-size: 20px;
 }
 
@@ -221,6 +230,55 @@ h6 {
 }
 
 .project {
+  display: grid;
+  grid-template-rows: 1fr 9fr;
+}
+
+.project > p {
+  margin-bottom: 20px;
+}
+
+.project > p,
+.project-boxes {
+  margin-left: 50px;
+  margin-right: 30px;
+}
+
+.project-boxes {
+  margin-top: -11px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-row-gap: 15px;
+  grid-column-gap: 30px;
+}
+
+.box {
+  background-color: var(--white);
+  display: grid;
+  grid-template-rows: 4fr 1fr;
+  border-radius: 10px;
+  box-shadow: -8px 0px var(--blue);
+}
+
+.react {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+  margin-right: 40px;
+}
+
+.description {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.description > p:first-child {
+  margin-top: 30px;
+}
+
+.description > p:last-child {
+  font-size: 17px;
 }
 
 .hot {
@@ -236,9 +294,15 @@ h6 {
 
 .announcements > p,
 .trending > p {
-  align-self: end;
   margin-bottom: 10px;
+}
+
+.announcements > p,
+.trending > p,
+.description > p:first-child,
+.project > p {
   font-weight: 500;
+  align-self: end;
 }
 
 .announcements-box,
@@ -251,7 +315,6 @@ h6 {
 
 .announcements-box {
   grid-template-rows: repeat(3, 1fr);
-
 }
 
 .trending-box {
@@ -260,29 +323,32 @@ h6 {
 }
 
 .trending-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
-.profile-tag > p:last-child {
-
-}
-
-.announcements-row, .trending-row  {
-    margin-left: 30px;
-    margin-right: 30px;
+.announcements-row,
+.trending-row {
+  margin-left: 30px;
+  margin-right: 30px;
 }
 
 .announcements-row:not(:last-child) {
-    border-bottom: solid 3px var(--grey);
+  border-bottom: solid 3px var(--grey);
 }
 
 .announcements-row > p:first-child {
-    padding-top: 15px;
+  padding-top: 15px;
 }
 
-.announcements-row > p:last-child, .profile-tag > p:last-child {
-    font-size: 12px;
-    font-weight: 300;
+.announcements-row > p:last-child,
+.profile-tag > p:last-child,
+.description > p:last-child {
+  font-weight: 300;
+}
+
+.announcements-row > p:last-child,
+.profile-tag > p:last-child {
+  font-size: 12px;
 }
